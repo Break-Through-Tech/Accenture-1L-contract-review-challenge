@@ -1,0 +1,10 @@
+{
+  "total_examples": 25,
+  "resolved_examples": 19,
+  "coverage": 0.76,
+  "spearman_correlation": 0.2647937273128023,
+  "bucket_agreement": 0.47368421052631576,
+  "config_version": "advisor-proposal-v1",
+  "calibration_status": "provisional_not_advisor_calibrated",
+  "evaluation_scope": "single risk signal per excerpt"
+}
