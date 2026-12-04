@@ -10,3 +10,6 @@ __pycache__/
 # Generated model files
 outputs/pipeline/model/
 outputs/pipeline/training_checkpoints/
+
+# Trained BERT weights (418 MB, over GitHub's 100 MB limit); share separately
+model/

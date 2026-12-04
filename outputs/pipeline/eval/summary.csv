@@ -1,0 +1,7 @@
+model,split,micro_f1,macro_f1,micro_precision,micro_recall,contract_recall
+TF-IDF + LogReg,val,0.612,0.475,0.549,0.691,0.859
+BERT weighted @0.5,val,0.234,0.222,0.135,0.864,0.988
+BERT weighted @tuned,val,0.467,0.446,0.37,0.633,0.854
+TF-IDF + LogReg,test,0.598,0.508,0.532,0.684,0.869
+BERT weighted @0.5,test,0.217,0.201,0.124,0.861,0.986
+BERT weighted @tuned,test,0.436,0.425,0.345,0.593,0.848
