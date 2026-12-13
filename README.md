@@ -63,83 +63,137 @@ An end-to-end Natural Language Processing (NLP) pipeline designed to identify ke
 
 ## 🏗️ **Project Overview**
 
-**Describe:**
+Developed in collaboration with Accenture through the Break Through Tech AI Studio program, this project explores how natural language processing can streamline commercial contract review.
 
-- How this project is connected to the Break Through Tech AI Program
-- Your AI Studio host company and the project objective and scope
-- The real-world significance of the problem and the potential impact of your work
+Manually reviewing lengthy contracts can be time-consuming for legal and procurement teams. Our pipeline identifies relevant contractual clauses, evaluates potential risks, and generates explainable Low, Medium, or High risk classifications to help reviewers prioritize contracts.
+
+The system is designed to support human decision-making rather than replace professional legal judgment.
 
 ---
 
-## 📊 **Data Exploration**
+## 📊 Data Exploration
 
-**You might consider describing the following (as applicable):**
+The project utilizes CUAD v1, an expert-annotated dataset containing 510 commercial contracts, 41 clause categories, and 13,823 annotated answer spans.
 
-* The dataset(s) used: origin, format, size, type of data
-* Data exploration and preprocessing approaches
-* Insights from your Exploratory Data Analysis (EDA)
-* Challenges and assumptions when working with the dataset(s)
+### Dataset Distribution
 
-**Potential visualizations to include:**
+| Split | Contracts | Text Chunks |
+|---|---:|---:|
+| Training | 326 | 9,592 |
+| Validation | 82 | 1,921 |
+| Testing | 102 | 2,491 |
+| Total | 510 | 14,004 |
 
-* Plots, charts, heatmaps, feature visualizations, sample dataset images
+Preprocessing included text cleaning, category standardization, annotation mapping, and contract-level splitting to prevent data leakage.
+
+Contracts were divided into 450-token chunks with a 50-token overlap to accommodate transformer input limitations.
+
+Exploratory data analysis revealed significant class imbalance and variation in contract lengths, motivating the implementation of weighted classification techniques.
+
+See [Dataset Documentation](data/README.md).
 
 ---
 
 ## 🧠 **Model Development**
 
-**You might consider describing the following (as applicable):**
+### TF-IDF Baseline
 
-* Model(s) used (e.g., CNN with transfer learning, regression models)
-* Feature selection and Hyperparameter tuning strategies
-* Training setup (e.g., % of data for training/validation, evaluation metric, baseline performance)
+A TF-IDF vectorizer combined with One-vs-Rest logistic regression established a baseline for multi-label clause classification. Balanced class weights were used to address underrepresented categories.
 
+### BERT Transformer
+
+The `bert-base-uncased` model was used to capture contextual relationships within contractual language.
+
+Weighted binary cross-entropy loss and category-specific classification thresholds were incorporated to address class imbalance and improve clause detection.
+
+### Risk-Scoring Framework
+
+The pipeline evaluates four risk signals:
+
+| Signal | Description |
+|---|---|
+| Missing Protections | Missing essential contractual protections |
+| Financial Exposure | Uncapped liability or open-ended indemnification |
+| One-Sided Rights | Unilateral termination provisions |
+| Renewal and IP Clarity | Unfavorable renewal terms or ambiguous IP ownership |
+
+These signals are combined into a weighted risk score ranging from 0 to 100.
+
+| Risk Level | Score |
+|---|---|
+| Low | Below 25 |
+| Medium | 25 to below 60 |
+| High | 60–100 |
+
+Critical-risk overrides and human-review recommendations are incorporated when necessary. The scoring configuration remains provisional.
+
+See [Risk-Scoring Documentation](docs/milestone3_risk_scoring.md).
 
 ---
 
 ## 📈 **Results & Key Findings**
 
-**You might consider describing the following (as applicable):**
+### TF-IDF Baseline Performance
 
-* Performance metrics (e.g., Accuracy, F1 score, RMSE)
-* How your model performed
-* Insights from evaluating model fairness
+| Metric | Result |
+|---|---:|
+| Micro Precision | 47.35% |
+| Micro Recall | 69.68% |
+| Micro-F1 | 56.38% |
+| Macro-F1 | 45.82% |
 
-**Potential visualizations to include:**
+The initial BERT experiment produced zero validation F1 at a fixed threshold of 0.5, motivating the implementation of weighted loss and category-specific thresholds. Final comparative performance requires further verification.
 
-* Confusion matrix, precision-recall curve, feature importance plot, prediction distribution, outputs from fairness or explainability tools
+### Contract-Level Risk Assessment
+
+| Classification | Contracts |
+|---|---:|
+| High | 52 |
+| Medium | 12 |
+| Low | 2 |
+| Human Review Required | 36 |
+| Total | 102 |
+
+The integrated pipeline passed structural validation. However, these classifications have not been independently verified for overall legal risk accuracy.
+
+### Risk Ranking Validation
+
+Automated risk scores were compared against 25 independently rated contract excerpts from the challenge advisor.
+
+| Metric | Result |
+|---|---:|
+| Evaluation Coverage | 76% |
+| Spearman Correlation | 0.2648 |
+| Risk Bucket Agreement | 47.37% |
+| Threshold Sensitivity (55–65) | 0% prediction changes |
+
+The results demonstrated weak positive alignment with advisor judgments and highlighted the need for further calibration. Agreement and correlation were calculated using the 19 resolved examples.
+
+See [Risk Ranking Validation](docs/milestone3_task3_validation.md) for the complete methodology and findings.
 
 ---
 
 ## 🚀 **Next Steps**
 
-**You might consider addressing the following (as applicable):**
+- Calibrate risk-scoring weights and thresholds using additional advisor-labeled development examples.
+- Improve classification performance for underrepresented clause categories.
+- Compare weighted BERT performance against the TF-IDF baseline.
+- Explore legal-domain transformer models such as Legal-BERT.
+- Improve contextual risk assessment and evidence extraction.
+- Continue to develop an interactive interface for contract review.
 
-* What are some of the limitations of your model?
-* What would you do differently with more time/resources?
-* What additional datasets or techniques would you explore?
+Current limitations include class imbalance, limited advisor-rated examples, provisional risk weights, and difficulty interpreting complex contractual language.
 
 ---
 
 ## 📝 **License**
 
-Specify how your project can be used by others. Choose an appropriate license and link it here (e.g., MIT, Apache 2.0). Make sure your Challenge Advisor approves of the selected license type. 
-
-**Example:**
-This project is licensed under the MIT License.
-
+The CUAD dataset is distributed under the [CC BY 4.0 License](https://creativecommons.org/licenses/by/4.0/).
 ---
 
-## 📄 **References** (Optional but encouraged)
 
-Cite relevant papers, articles, or resources that supported your project.
+## 🙏 **Acknowledgements** 
 
----
+Special thanks to our Challenge Advisor, Adarsh Ravikumar, and AI Studio Coach, Ananya Devarakonda, for their guidance and support throughout the project.
 
-## 🙏 **Acknowledgements** (Optional but encouraged)
 
-Thank your Challenge Advisor, host company representatives, TA, and others who supported your project.
-
-## Milestone 3 risk-scoring layer
-
-See [setup, advisor rubric mapping, scoring and calibration commands](docs/milestone3_risk_scoring.md). The implementation is in `risk_scoring/`; initial configuration is provisional pending advisor ratings.
