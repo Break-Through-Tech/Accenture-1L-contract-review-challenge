@@ -1,30 +1,36 @@
 # Contract Review and Risk Scoring with NLP
 Break Through Tech AI Studio | Accenture1L | Fall 2026
 
-> 💡 **Note for the team:** This is just a template. Update the above title with your AI Studio Challenge Project name. Remove all guidance notes and example text in this template and populate this README with your own content. You can work on this README throughout AI Studio, and get feedback from your AI Studio Coach and Challenge Advisor before finalizing it.  
-
+An end-to-end Natural Language Processing (NLP) pipeline designed to identify key clauses in commercial contracts, assess potential legal risks, and generate contract-level risk classifications to support legal and procurement teams.
 ---
 
 ### 👥 **Team Members**
 
-| Name             | GitHub Handle | Contribution                                                             |
-|------------------|---------------|--------------------------------------------------------------------------|
-| Taylor Nguyen    | @taylornguyen | Data exploration, visualization, overall project coordination            |
-| Jordan Ramirez   | @jramirez     | Data collection, exploratory data analysis (EDA), dataset documentation  |
-| Amina Hassan     | @aminahassan  | Data preprocessing, feature engineering, data validation                 |
-| Priya Mehta      | @pmehta       | Model selection, hyperparameter tuning, model training and optimization  |
-| Kenneth Silvestre       | @KennethS777    | TF-IDF baseline, address class imbalances, validated risk scoring           |
+| Team Member | GitHub Handle | Contributions |
+|---|---|---|
+| Katie | @katieyounq | Data preprocessing, per-category evaluation, risk-scoring framework |
+| Aarnav | @aarnavkhanna | Data preprocessing, model error analysis |
+| Hadent | @hanhg | Exploratory data analysis, transformer development, pipeline integration |
+| Vrinda | @vrinda-162 | Exploratory data analysis, transformer development, risk validation |
+| Abdoul | @Abdoul-M-Diallo | Contract chunking, model evaluation, automated risk assessment |
+| Aastha | @armirchandani | Contract chunking, error analysis |
+| John | @johnlim6203 | Baseline modeling, transformer development, model evaluation |
+| Kenneth | @KennethS777 | TF-IDF baseline, class imbalance mitigation, risk ranking validation |
+
+**Challenge Advisor:** Adarsh Ravikumar — Accenture  
+**AI Studio Coach:** Shweta Malabade — Break Through Tech
 
 ---
 
 ## 🎯 **Project Highlights**
 
-**Example:**
-
-- Developed a machine learning model using `[model type/technique]` to address `[challenge project task]`.
-- Achieved `[key metric or result]`, demonstrating `[value or impact]` for `[host company]`.
-- Generated actionable insights to inform business decisions at `[host company or stakeholders]`.
-- Implemented `[specific methodology]` to address industry constraints or expectations.
+- Processed 510 commercial contracts containing 41 expert-annotated clause categories from the Contract Understanding Atticus Dataset (CUAD).
+- Generated 14,004 overlapping text chunks for multi-label clause classification.
+- Developed a TF-IDF and logistic regression baseline achieving a validation micro-F1 score of 0.564.
+- Implemented a BERT-based classifier with weighted binary cross-entropy loss to address class imbalance.
+- Developed an explainable, four-signal risk-scoring framework with configurable weights, thresholds, and critical-risk overrides.
+- Integrated clause detection and automated risk assessment into an end-to-end contract triage pipeline.
+- Evaluated risk rankings against 25 independently rated contract excerpts provided by the challenge advisor.
 
 ---
 
